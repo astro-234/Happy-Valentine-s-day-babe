@@ -253,7 +253,7 @@ body {
     transform: rotate(45deg);
     color: white;
     font-weight: bold;
-    font-size: 15px; /* smaller text for smaller heart */
+    font-size: 20px; /* smaller text for smaller heart */
 }
 #startMessage {
     position: fixed;
