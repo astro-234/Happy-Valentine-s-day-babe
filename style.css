@@ -1,0 +1,270 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+}
+
+/* SLIDESHOW CONTAINER */
+.slideshow{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    z-index:-1;
+}
+
+/* ALL IMAGES SAME SIZE */
+.slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;      /* forces same size */
+    object-position:center;
+    opacity:0;
+}
+
+/* EACH IMAGE HAS ITS OWN ANIMATION */
+.slide:nth-child(1){
+    animation:slide1 4s infinite;
+}
+
+.slide:nth-child(2){
+    animation:slide2 4s infinite;
+}
+
+.slide:nth-child(3){
+    animation:slide3 4s infinite;
+}
+.slide:nth-child(4){
+    animation:slide4 4s infinite;
+}
+.slide:nth-child(5){
+    animation:slide5 4s infinite;
+    
+}.slide:nth-child(6){
+    animation:slide6 4s infinite;
+}
+
+/* ANIMATION TIMELINES */
+
+/* image 1 visible first 3 seconds */
+@keyframes slide1{
+    0%{opacity:1;}
+    30%{opacity:1;}
+    33%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* image 2 visible middle */
+@keyframes slide2{
+    0%{opacity:0;}
+    33%{opacity:0;}
+    36%{opacity:1;}
+    63%{opacity:1;}
+    66%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* image 3 visible last */
+@keyframes slide3{
+    0%{opacity:0;}
+    66%{opacity:0;}
+    69%{opacity:1;}
+    97%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* image 4 visible last */
+@keyframes slide4{
+    0%{opacity:0;}
+    66%{opacity:0;}
+    69%{opacity:1;}
+    97%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* image 5 visible last */
+@keyframes slide5{
+    0%{opacity:0;}
+    66%{opacity:0;}
+    69%{opacity:1;}
+    97%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* image 6 visible last */
+@keyframes slide6{
+    0%{opacity:0;}
+    66%{opacity:0;}
+    69%{opacity:1;}
+    97%{opacity:1;}
+    100%{opacity:0;}
+}
+
+
+/* OPTIONAL TEXT */
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black; /* or your slideshow background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'cursive', cursive, sans-serif; /* sleek, bold, readable */
+    font-weight: bold;
+    font-style: 'Blackletter calligraphy';
+}
+
+/* Calligraphy font */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Center section nicely */
+body {
+    background: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* Import calligraphy font */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Page styling */
+body {
+    margin: 0;
+    background: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wrapper for reflection */
+.neon-wrapper {
+    position: relative;
+}
+
+/* MAIN NEON TEXT */
+.neon-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: white;
+    justify-content: center;
+    -webkit-text-stroke: 2px black;
+
+    animation:
+        flicker 2.5s infinite,
+        colorFlash 3s infinite alternate;
+}
+
+/* REALISTIC NEON FLICKER */
+@keyframes flicker {
+    0%,18%,22%,25%,53%,57%,100% {
+        opacity: 1;
+    }
+    20%,24%,55% {
+        opacity: 0.4;
+    }
+}
+
+/* FLASHING GLOW COLORS */
+@keyframes colorFlash {
+
+    0% {
+        text-shadow:
+            0 0 5px red,
+            0 0 15px red,
+            0 0 30px red,
+            0 0 60px red;
+    }
+
+    50% {
+        text-shadow:
+            0 0 5px hotpink,
+            0 0 15px hotpink,
+            0 0 30px hotpink,
+            0 0 60px hotpink;
+    }
+
+    100% {
+        text-shadow:
+            0 0 5px crimson,
+            0 0 15px crimson,
+            0 0 30px crimson,
+            0 0 60px crimson;
+    }
+}
+
+/* FLOOR REFLECTION */
+.heart-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-45deg);
+
+    width: 70px;
+    height: 70px;
+
+    background: red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+    z-index: 10;
+}
+
+/* Heart circles */
+.heart-btn::before,
+.heart-btn::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: red;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.heart-btn::before {
+    top: -35px;   /* half of 70 */
+    left: 0;
+}
+
+.heart-btn::after {
+    left: 35px;   /* half of 70 */
+    top: 0;
+}
+
+/* Text inside */
+.heart-btn span {
+    transform: rotate(45deg);
+    color: white;
+    font-weight: bold;
+    font-size: 10px; /* smaller text for smaller heart */
+}
+#startMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
